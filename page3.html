@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <title>❤️ الحكاية</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Tahoma;
+            background: linear-gradient(135deg, #1f1c2c, #928dab);
+            color: white;
+            text-align: center;
+            overflow-x: hidden;
+        }
+        /* زر الموسيقى */
+        
+        #musicBtn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 999;
+            width: 52px;
+            height: 52px;
+            border: none;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+        }
+        /* قلوب خلفية */
+        
+        .heart {
+            position: fixed;
+            bottom: -20px;
+            font-size: 16px;
+            opacity: 0.25;
+            animation: float 10s linear infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0)
+            }
+            100% {
+                transform: translateY(-120vh)
+            }
+        }
+        /* الأقسام */
+        
+        .section {
+            padding: 70px 20px;
+        }
+        
+        .box {
+            background: rgba(0, 0, 0, 0.45);
+            padding: 35px;
+            border-radius: 25px;
+            max-width: 520px;
+            margin: auto;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, .5);
+        }
+        /* كتابة */
+        
+        #type {
+            font-size: 20px;
+            line-height: 1.9;
+        }
+        /* سؤال */
+        
+        .buttons {
+            margin-top: 25px;
+        }
+        
+        .buttons button {
+            padding: 14px 30px;
+            margin: 10px;
+            font-size: 18px;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+        
+        .yes {
+            background: #ffb6c1;
+        }
+        
+        .no {
+            background: #ddd;
+        }
+        
+        .shake {
+            animation: shake .4s;
+        }
+        
+        @keyframes shake {
+            0% {
+                transform: translateX(0)
+            }
+            25% {
+                transform: translateX(-6px)
+            }
+            50% {
+                transform: translateX(6px)
+            }
+            75% {
+                transform: translateX(-6px)
+            }
+            100% {
+                transform: translateX(0)
+            }
+        }
+        /* ألبوم */
+        
+        .note {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #ffd6e7;
+        }
+        
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+        }
+        
+        .gallery img {
+            width: 100%;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+        /* Lightbox */
+        
+        #lightbox {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        
+        #lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 20px;
+        }
+        /* نهاية */
+        
+        .end {
+            background: black;
+            color: white;
+            font-size: 28px;
+            padding: 120px 20px;
+            display: none;
+        }
+        
+        .end p {
+            font-size: 20px;
+            margin-top: 20px;
+            color: #ffb6c1;
+        }
+        
+        .end button {
+            margin-top: 40px;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 18px;
+            cursor: pointer;
+            background: #ffd6e7;
+            color: #5a1234;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- زر الموسيقى -->
+    <button id="musicBtn" onclick="toggleMusic()">🔊</button>
+    <audio id="music" src="music.mp3" loop></audio>
+
+    <!-- رسالة -->
+    <div class="section">
+        <div class="box">
+            <div id="type"></div>
+        </div>
+    </div>
+
+    <!-- سؤال -->
+    <div class="section">
+        <div class="box" id="questionBox">
+            <h2>💍 سؤال من القلب</h2>
+            <p style="font-size:20px">تحبي تكملي حياتك معايا؟ ❤️</p>
+            <div class="buttons">
+                <button class="yes" onclick="answer()">طبعًا ❤️</button>
+                <button class="no" onclick="answer()">أكتر من طبعًا 😌</button>
+            </div>
+            <p id="answerText"></p>
+        </div>
+    </div>
+
+    <!-- ألبوم -->
+    <div class="section">
+        <div class="box">
+            <p class="note">
+                معلش يا حبيبتي… مفيش صور تجمعنا، بس جمعت الصور دي عشان تفضلي فاكرة إنك دايمًا في قلبي ❤️
+            </p>
+
+            <div class="gallery">
+                <img src="pic1.jpg" onclick="openImg(this.src)">
+                <img src="pic2.jpg" onclick="openImg(this.src)">
+                <img src="pic3.jpg" onclick="openImg(this.src)">
+                <img src="pic4.jpg" onclick="openImg(this.src)">
+                <img src="pic5.jpg" onclick="openImg(this.src)">
+                <img src="pic6.jpg" onclick="openImg(this.src)">
+            </div>
+        </div>
+    </div>
+
+    <!-- فيديو -->
+    <div class="section">
+        <div class="box">
+            <video src="vid1.mp4" controls></video>
+            <video src="vid2.mp4" controls></video>
+        </div>
+    </div>
+
+    <!-- النهاية -->
+    <div class="end" id="end">
+        ❤️ دي كانت البداية بس… ✨
+        <p>أروى، أنا معاكِ دايمًا مهما حصل 💖</p>
+        <button onclick="restart()">نرجع من الأول 🔁</button>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="this.style.display='none'">
+        <img id="lightboxImg">
+    </div>
+
+    <script>
+        // ===== موسيقى =====
+        const music = document.getElementById("music");
+        const musicBtn = document.getElementById("musicBtn");
+        let playing = false;
+
+        function toggleMusic() {
+            if (playing) {
+                music.pause();
+                musicBtn.innerText = "🔇";
+            } else {
+                music.play();
+                musicBtn.innerText = "🔊";
+            }
+            playing = !playing;
+        }
+
+        // ===== كتابة الرسالة =====
+        const msg =
+            "من أول مرة شفتك وأنا حسيت إن في حاجة مختلفة ❤️\n\n" +
+            "وجودك في حياتي خلّى كل حاجة أهدى وأحلى 💕\n\n" +
+            "اللي جاي أجمل… بس لو إنتي معايا.";
+
+        let i = 0;
+        const el = document.getElementById("type");
+
+        function write() {
+            if (i < msg.length) {
+                el.innerHTML += msg[i] === "\n" ? "<br>" : msg[i];
+                i++;
+                setTimeout(write, 45);
+            }
+        }
+        write();
+
+        // ===== سؤال =====
+        function answer() {
+            const box = document.getElementById("questionBox");
+            box.classList.add("shake");
+            setTimeout(() => box.classList.remove("shake"), 400);
+            document.getElementById("answerText").innerText =
+                "❤️ الإجابة دي كفاية عندي ❤️";
+        }
+
+        // ===== صور =====
+        function openImg(src) {
+            document.getElementById("lightboxImg").src = src;
+            document.getElementById("lightbox").style.display = "flex";
+        }
+
+        // ===== قلوب =====
+        setInterval(() => {
+            const h = document.createElement("div");
+            h.className = "heart";
+            h.innerText = "💗";
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.animationDuration = (8 + Math.random() * 6) + "s";
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 14000);
+        }, 1500);
+
+        // ===== نهاية + Fade صوت =====
+        setTimeout(() => {
+            document.getElementById("end").style.display = "block";
+            let fade = setInterval(() => {
+                if (music.volume > 0.05) {
+                    music.volume -= 0.05;
+                } else {
+                    music.pause();
+                    clearInterval(fade);
+                }
+            }, 300);
+        }, 22000);
+
+        // ===== رجوع =====
+        function restart() {
+            window.location.href = "index1.html";
+        }
+    </script>
+
+</body>
+
+</html>

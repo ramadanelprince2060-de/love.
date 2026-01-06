@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <title>دخول خاص ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #5f2c82, #49a09d);
+            font-family: Tahoma;
+            color: white;
+        }
+        
+        .card {
+            background: rgba(0, 0, 0, 0.35);
+            padding: 30px;
+            border-radius: 20px;
+            width: 320px;
+            text-align: center;
+        }
+        
+        h2 {
+            margin-bottom: 20px
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 12px;
+            border: none;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 20px;
+            font-size: 17px;
+            cursor: pointer;
+            background: #ffd6e7;
+            color: #5a1234;
+        }
+        
+        #msg {
+            margin-top: 15px;
+            font-size: 16px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h2>💗 دخول لشخص واحد بس</h2>
+
+        <input id="name" placeholder="اسمك">
+        <input id="birthday" placeholder="عيد ميلادك">
+        <input id="word" placeholder="أكتر كلمة بقولها لك">
+
+        <button onclick="check()">دخول</button>
+
+        <div id="msg"></div>
+    </div>
+
+    <script>
+        function check() {
+            const name = document.getElementById("name").value.trim();
+            const birthday = document.getElementById("birthday").value.trim();
+            const word = document.getElementById("word").value.trim();
+            const msg = document.getElementById("msg");
+
+            msg.style.display = "block";
+
+            if (name === "أروى" && birthday === "9/8" && word === "ستي") {
+                msg.style.color = "#b6ffb6";
+                window.location.href = "page2.html";
+
+            } else {
+                msg.style.color = "#ffb6b6";
+                msg.innerText = "❌ انتي مين؟ انتي مش أروى";
+            }
+        }
+    </script>
+
+</body>
+
+</html>
